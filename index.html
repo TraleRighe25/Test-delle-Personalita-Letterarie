@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test delle Personalità Letterarie - Tra le Righe</title>
+    <style>
+        :root {
+            --primary-color: #E26D27; 
+            --primary-hover: #C5561B; 
+            --dark-blue: #163057;     
+            --bg-page: #F4EFE6; 
+            --card-bg: #ffffff; 
+            --text-main: #1c2533; 
+            --text-muted: #536175;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #F4EFE6 0%, #EAE3D5 100%);
+            color: var(--text-main); 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px 16px;
+        }
+        .container { 
+            width: 100%; 
+            max-width: 600px; 
+            background: var(--card-bg); 
+            padding: 35px 24px; 
+            border-radius: 28px; 
+            box-shadow: 0 15px 35px rgba(22,48,87,0.08); 
+        }
+        .logo-container { text-align: center; margin-bottom: 25px; }
+        .logo-club { max-width: 180px; width: 100%; height: auto; }
+        h1 { text-align: center; font-size: 1.4rem; color: var(--dark-blue); margin-bottom: 20px; }
+        
+        .question-block { display: none; }
+        .question-block.active { display: block; }
+        
+        .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: var(--dark-blue); line-height: 1.4; }
+        
+        .option-item {
+            background: #FAF8F5; 
+            padding: 16px 20px; 
+            margin-bottom: 14px; 
+            border-radius: 16px;
+            border: 2px solid #EAE3D5; 
+            font-size: 0.98rem; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .option-item:hover { border-color: #D1C7BD; background: #F7F4F0; }
+        .option-item.selected { background: #FFF9F5; border-color: var(--primary-color); color: var(--dark-blue); font-weight: 600; }
+        
+        .badge { display: inline-block; padding: 6px 18px; border-radius: 30px; color: white; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px; }
+        .character-title { font-size: 1.9rem; font-weight: 850; color: var(--dark-blue); margin-bottom: 6px; }
+        .character-book { font-size: 1.05rem; font-style: italic; color: var(--primary-color); margin-bottom: 25px; }
+        .char-desc-box { text-align: left; background: #FAF8F5; padding: 22px; border-radius: 18px; line-height: 1.65; color: #2D3748; border: 1px solid #EAE3D5; }
+        
+        .btn-container { display: flex; justify-content: space-between; margin-top: 30px; gap: 14px; }
+        button {
+            flex: 1; background-color: var(--primary-color); color: white; border: none; padding: 15px;
+            font-size: 1rem; font-weight: 700; border-radius: 16px; cursor: pointer; transition: background 0.2s;
+        }
+        button:hover:not(:disabled) { background-color: var(--primary-hover); }
+        button:disabled { background-color: #EAE3D5; color: #A69E8F; cursor: not-allowed; }
+        #prevBtn { background-color: transparent; color: var(--text-muted); border: 2px solid #EAE3D5; }
+        #prevBtn:hover:not(:disabled) { background-color: #FAF8F5; border-color: #D1C7BD; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-container">
+        <img src="TRA LE RIGHE LOGO.png" alt="Tra le Righe Bookclub" class="logo-club" onerror="this.style.display='none'">
+    </div>
+
+    <div id="quiz-ui">
+        <h1 id="main-title">Personalità Letteraria</h1>
+        
+        <div id="qBlock1" class="question-block active">
+            <div class="question-text">Domanda 1: Come reagisci di fronte a un imprevisto o a un problema improvviso?</div>
+            <div class="option-item" data-q="1" data-v="A">Cerco di mantenere la calma, spero per il meglio e cerco di capire come supportare le persone intorno a me che potrebbero essere in difficoltà.</div>
+            <div class="option-item" data-q="1" data-v="B">Mi prendo del tempo da solo per riflettere, analizzare la situazione logicamente e trovare una soluzione contando solo sulle mie forze.</div>
+            <div class="option-item" data-q="1" data-v="C">Cerco di smorzare la tensione con una battuta, oppure cerco subito il confronto e la collaborazione con gli altri per fare squadra.</div>
+            <div class="option-item" data-q="1" data-v="D">Prendo immediatamente in mano la situazione, elaboro una strategia efficiente o agisco d'impulso con determinazione per risolverlo.</div>
+        </div>
+
+        <div id="qBlock2" class="question-block">
+            <div class="question-text">Domanda 2: Qual è il tuo modo ideale di trascorrere il tempo libero?</div>
+            <div class="option-item" data-q="2" data-v="A">In compagnia dei miei amici più cari o della mia famiglia, facendo qualcosa di tranquillo o dedicandomi a un'attività idealista.</div>
+            <div class="option-item" data-q="2" data-v="B">Immerso nei miei progetti personali, scrivendo, creando o esplorando la natura in totale libertà.</div>
+            <div class="option-item" data-q="2" data-v="C">Al centro dell'attenzione: partecipando a feste, organizzando eventi e conoscendo nuove persone.</div>
+            <div class="option-item" data-q="2" data-v="D">Imparando qualcosa di nuovo, pianificando i miei prossimi obiettivi o lanciandomi in una nuova sfida.</div>
+        </div>
+
+        <div id="qBlock3" class="question-block">
+            <div class="question-text">Domanda 3: Nelle tue relazioni con gli altri, qual è la qualità che ti descrive meglio?</div>
+            <div class="option-item" data-q="3" data-v="A">L'empatia profonda, la dolcezza e la lealtà assoluta verso chi amo.</div>
+            <div class="option-item" data-q="3" data-v="B">L'anticonformismo e il bisogno di mantenere la mia indipendenza e i miei spazi di solitudine.</div>
+            <div class="option-item" data-q="3" data-v="C">Il carisma magnetico, l'ironia e la capacità di stringere legami unici ed emotivi.</div>
+            <div class="option-item" data-q="3" data-v="D">L'onestà diretta, la capacità di guidare il gruppo e di difendere le mie idee a testa alta.</div>
+        </div>
+
+        <div id="qBlock4" class="question-block">
+            <div class="question-text">Domanda 4: Qual è il tuo obiettivo principale nella vita?</div>
+            <div class="option-item" data-q="4" data-v="A">Vivere in armonia, trovare il lato positivo in ogni cosa e far stare bene le persone che mi circondano.</div>
+            <div class="option-item" data-q="4" data-v="B">Esprimere la mia creatività o la mia mente in totale libertà, rifiutando le regole rigide della società.</div>
+            <div class="option-item" data-q="4" data-v="C">Lasciare il segno, affascinare gli altri, divertirmi e trasformare la realtà in qualcosa di poetico.</div>
+            <div class="option-item" data-q="4" data-v="D">Raggiungere il successo nei miei progetti attraverso l'intelligenza, la pianificazione o l'azione coraggiosa.</div>
+        </div>
+
+        <div id="qBlockA" class="question-block">
+            <div class="question-text">Il tuo macro-gruppo è EASYGOING! Scegli la frase che senti più tua:</div>
+            <div class="option-item" data-f="A" data-v="1">"Metto sempre l'empatia al primo posto e cerco il buono in tutti."</div>
+            <div class="option-item" data-f="A" data-v="2">"Trovo un motivo per essere felice e positiva in qualunque situazione."</div>
+            <div class="option-item" data-f="A" data-v="3">"Sono il compagno più leale, protettivo e affidabile su cui contare."</div>
+            <div class="option-item" data-f="A" data-v="4">"Ho la testa tra le nuvole, sono idealista e guido la mia vita con un tocco romantico."</div>
+        </div>
+
+        <div id="qBlockB" class="question-block">
+            <div class="question-text">Il tuo macro-gruppo è INDEPENDENT! Scegli la frase che senti più tua:</div>
+            <div class="option-item" data-f="B" data-v="5">"Rifiuto le regole della società per vivere in totale libertà e relax."</div>
+            <div class="option-item" data-f="B" data-v="6">"Sono creativo e anticonformista; preferisco creare che seguire le mode."</div>
+            <div class="option-item" data-f="B" data-v="7">"Sono distaccato e autosufficiente; preferisco la solitudine dei miei pensieri."</div>
+            <div class="option-item" data-f="B" data-v="8">"Sono riflessivo e analitico; cerco sempre la giustizia attraverso la logica."</div>
+        </div>
+
+        <div id="qBlockC" class="question-block">
+            <div class="question-text">Il tuo macro-gruppo è OUTGOING! Scegli la frase che senti più tua:</div>
+            <div class="option-item" data-f="C" data-v="9">"Amo lo stile elegante, il mistero e organizzare momenti sfarzosi."</div>
+            <div class="option-item" data-f="C" data-v="10">"Riesco a stringere legami unici e a trasformare gli incontri in lezioni poetiche."</div>
+            <div class="option-item" data-f="C" data-v="11">"Sono vivace, pieno di energia, arguto e l'anima della festa."</div>
+            <div class="option-item" data-f="C" data-v="12">"Sono assertivo e carismatico; la mia presenza guida gli altri con saggezza."</div>
+        </div>
+
+        <div id="qBlockD" class="question-block">
+            <div class="question-text">Il tuo macro-gruppo è CONFIDENT! Scegli la frase che senti più tua:</div>
+            <div class="option-item" data-f="D" data-v="13">"Sono altamente intelligente, organizzata, metodica e preparata."</div>
+            <div class="option-item" data-f="D" data-v="14">"Sono pieno di energia e spavaldo; mi lancio nelle sfide a capofitto."</div>
+            <div class="option-item" data-f="D" data-v="15">"Sono un maestro della strategia e dell'efficienza; ho sempre un piano pronto."</div>
+            <div class="option-item" data-f="D" data-v="16">"Sono una persona decisa, affronto le cose di petto con spirito e determinazione."</div>
+        </div>
+
+        <div class="btn-container" id="nav-buttons">
+            <button type="button" id="prevBtn" onclick="passo(-1)" disabled>Precedente</button>
+            <button type="button" id="nextBtn" onclick="passo(1)" disabled>Successivo</button>
+        </div>
+    </div>
+
+    <div id="result-ui" style="display: none; text-align: center;">
+        <div class="badge" id="res-gruppo"></div>
+        <div class="character-title" id="res-nome"></div>
+        <div class="character-book" id="res-libro"></div>
+        <div class="char-desc-box" id="res-desc"></div>
+        <button type="button" onclick="window.location.reload()" style="margin-top: 30px; width: 100%; background: var(--dark-blue);">Ricomincia il Test</button>
+    </div>
+</div>
+
+<script>
+    // Database Profili interno a JavaScript
+    const database = {
+        1: { nome: "Jane Bennet (Softie)", libro: "Orgoglio e pregiudizio di Jane Austen", gruppo: "Easygoing", colore: "#10b981", descrizione: "È l'incarnazione della gentilezza e dell'empatia. Vede sempre il buono in tutti, è profondamente dolce e si commuove facilmente." },
+        2: { nome: "Pollyanna (Optimist)", libro: "Pollyanna di Eleanor H. Porter", gruppo: "Easygoing", colore: "#10b981", descrizione: "Famosa per il suo 'gioco del cerco il positivo', riesce a trovare un motivo per essere felice in qualunque situazione." },
+        3: { nome: "Samvise Gamgee (Buddy)", libro: "Il Signore degli Anelli di J.R.R. Tolkien", gruppo: "Easygoing", colore: "#10b981", descrizione: "Il compagno più fedele e affidabile della letteratura. È leale, protettivo, con i piedi per terra." },
+        4: { nome: "Luna Lovegood (Dreamer)", libro: "Harry Potter di J.K. Rowling", gruppo: "Easygoing", colore: "#10b981", descrizione: "Ha costantemente la testa tra le nuvole, crede a creature bizzarre ed è guidata da una vena romantica." },
+        5: { nome: "Huckleberry Finn (Free Spirit)", libro: "Le avventure di Huckleberry Finn di Mark Twain", gruppo: "Independent", colore: "#3b82f6", descrizione: "Un ragazzo che evita le regole della società civilizzata per vivere secondo le proprie regole in totale libertà." },
+        6: { nome: "Jo March (Artist)", libro: "Piccole donne di Louisa May Alcott", gruppo: "Independent", colore: "#3b82f6", descrizione: "Creativa, anticonformista e profondamente dedita alla sua arte. Preferisce creare che seguire le mode." },
+        7: { nome: "Sherlock Holmes (Lone Wolf)", libro: "Le avventure di Sherlock Holmes di Arthur Conan Doyle", gruppo: "Independent", colore: "#3b82f6", descrizione: "Estremamente autosufficiente e distaccato. Preferisce la solitudine della sua mente e dei suoi pensieri complessi." },
+        8: { nome: "Atticus Finch (Thinker)", libro: "Il buio oltre la siepe di Harper Lee", gruppo: "Independent", colore: "#3b82f6", descrizione: "Riflessivo, introspettivo e analitico. Esamina ogni problema da tutte le angolazioni cercando la giustizia." },
+        9: { nome: "Jay Gatsby (Trendsetter)", libro: "Il grande Gatsby di F. Scott Fitzgerald", gruppo: "Outgoing", colore: "#ef4444", descrizione: "Elegante, radioso ed magnetico. Ha uno stile impeccabile, organizza le feste più sfarzose di Long Island." },
+        10: { nome: "Il Piccolo Principe (Charmer)", libro: "Il Piccolo Principe di Antoine de Saint-Exupéry", gruppo: "Outgoing", colore: "#ef4444", descrizione: "Estremamente piacevole, stringe legami unici e trasforma ogni incontro in una lezione poetica." },
+        11: { nome: "Mercuzio (Entertainer)", libro: "Romeo e Giulietta di William Shakespeare", gruppo: "Outgoing", colore: "#ef4444", descrizione: "Vivace, arguto e pieno di energia. È l'anima della festa, sempre pronto con una battuta teatrale." },
+        12: { nome: "Aslan (Leader)", libro: "Le cronache di Narnia di C.S. Lewis", gruppo: "Outgoing", colore: "#ef4444", descrizione: "Assertivo, carismatico e rispettato da tutti senza sforzo. Guida gli altri con profonda saggezza." },
+        13: { nome: "Hermione Granger (Brainiac)", libro: "Harry Potter di J.K. Rowling", gruppo: "Confident", colore: "#f59e0b", descrizione: "Altamente intelligente, organizzata e metodica. Sa sempre come tirare fuori il gruppo dai guai." },
+        14: { nome: "D'Artagnan (Adventurer)", libro: "I tre moschettieri di Alexandre Dumas", gruppo: "Confident", colore: "#f59e0b", descrizione: "Pieno di energia, ambizioso e spavaldo. Si lancia in missioni pericolose a capofitto." },
+        15: { nome: "Odisseo / Ulisse (Designer)", libro: "Odissea di Omero", gruppo: "Confident", colore: "#f59e0b", descrizione: "Un maestro assoluto della strategia e dell'efficienza. Ha sempre un piano pronto da mettere in atto." },
+        16: { nome: "Elizabeth Bennet (Go-Getter)", libro: "Orgoglio e pregiudizio di Jane Austen", gruppo: "Confident", colore: "#f59e0b", descrizione: "Una donna decisa che traccia la propria strada affrontando le cose di petto con prontezza e determinazione." }
+    };
+
+    let step = 1;
+    let gruppoVincitore = 'A';
+    const risp = {1:null, 2:null, 3:null, 4:null, 'A':null, 'B':null, 'C':null, 'D':null};
+
+    document.addEventListener('click', function(e) {
+        const item = e.target.closest('.option-item');
+        if(!item) return;
+
+        const currentBlock = item.closest('.question-block');
+        currentBlock.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+        item.classList.add('selected');
+
+        if(item.hasAttribute('data-q')) {
+            risp[item.getAttribute('data-q')] = item.getAttribute('data-v');
+            document.getElementById('nextBtn').disabled = false;
+        } else if(item.hasAttribute('data-f')) {
+            risp[item.getAttribute('data-f')] = item.getAttribute('data-v');
+            // Mostra subito il risultato non appena clicca lo spareggio finale
+            mostraRisultato(item.getAttribute('data-v'));
+        }
+    });
+
+    function passo(dir) {
+        let currentBlockId = (step <= 4) ? 'qBlock' + step : 'qBlock' + gruppoVincitore;
+        document.getElementById(currentBlockId).classList.remove('active');
+        
+        if(step === 4 && dir === 1) {
+            step = 5;
+            calculaMacro();
+            document.getElementById('main-title').innerText = "Fase Finale";
+            document.getElementById('qBlock' + gruppoVincitore).classList.add('active');
+            document.getElementById('nav-buttons').style.display = 'none'; // Nasconde i tasti navigazione nello spareggio
+        } else {
+            step += dir;
+            document.getElementById('qBlock' + step).classList.add('active');
+            document.getElementById('nextBtn').disabled = (risp[step] == null);
+        }
+        document.getElementById('prevBtn').disabled = (step === 1);
+    }
+
+    function calculaMacro() {
+        let c = {A:0,B:0,C:0,D:0};
+        for(let i=1;i<=4;i++) { if(risp[i]) c[risp[i]]++; }
+        let max = Math.max(c.A, c.B, c.C, c.D);
+        let win = [];
+        for(let l in c) if(c[l]===max) win.push(l);
+        
+        gruppoVincitore = win[0];
+        if(win.length > 1) {
+            for(let i=4;i>=1;i--) {
+                if(win.includes(risp[i])) { gruppoVincitore = risp[i]; break; }
+            }
+        }
+    }
+
+    function mostraRisultato(id) {
+        const p = database[id];
+        document.getElementById('quiz-ui').style.display = 'none';
+        
+        const badge = document.getElementById('res-gruppo');
+        badge.innerText = "Profilo: " + p.gruppo;
+        badge.style.backgroundColor = p.colore;
+        
+        document.getElementById('res-nome').innerText = p.nome;
+        document.getElementById('res-libro').innerText = "Tratto da: " + p.libro;
+        
+        const descBox = document.getElementById('res-desc');
+        descBox.innerText = p.descrizione;
+        descBox.style.borderLeft = `5px solid ${p.colore}`;
+        
+        document.getElementById('result-ui').style.display = 'block';
+    }
+</script>
+</body>
+</html>
